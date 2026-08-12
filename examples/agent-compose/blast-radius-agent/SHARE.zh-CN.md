@@ -1,6 +1,6 @@
 # 【AC&OC分享】用 Agent-Compose + OctoBus 做一个 Blast Radius Agent
 
-这次我做了一个很小的 agent demo：`Blast Radius Agent`。它的目标不是替代
+这次我做了一个很小的 agent 示例：`Blast Radius Agent`。它的目标不是替代
 PR reviewer，也不是做一个万能聊天助手，而是专门回答研发工作里经常被低估的问题：
 
 > 这次变更可能影响哪里？
@@ -11,9 +11,8 @@ PR reviewer，也不是做一个万能聊天助手，而是专门回答研发工
 
 ## 为什么选这个方向
 
-我参考了一些 agent-compose demo：聊天 agent、创建 agent 的 agent、定时 agent、
-事件驱动工作流、动态工作流。它们都能展示控制面能力，但我更想做一个日常开发里能
-马上用起来的 agent。
+常见 agent 示例通常会展示聊天、定时任务、事件驱动工作流或动态编排能力。
+相比这些控制面展示，我更想做一个日常开发里能马上用起来的 agent。
 
 `Blast Radius Agent` 的边界比较清楚：
 
@@ -24,7 +23,7 @@ PR reviewer，也不是做一个万能聊天助手，而是专门回答研发工
 
 ## Agent-Compose 负责什么
 
-Agent-Compose 在这个 demo 里承担三件事：
+Agent-Compose 在这个示例里承担三件事：
 
 1. 用 `agent-compose.yml` 声明 agent，而不是把运行方式散落在脚本里。
 2. 用 Docker driver 给 agent 一个隔离 sandbox。
@@ -50,7 +49,7 @@ agents:
       name: current
 ```
 
-这里的 `path: .` 是相对 compose 文件所在目录，所以这个 demo 最适合直接放到
+这里的 `path: .` 是相对 compose 文件所在目录，所以这个示例最适合直接放到
 目标仓库根目录使用。
 
 ## OctoBus 负责什么
@@ -58,7 +57,7 @@ agents:
 OctoBus 更适合做能力层：代码索引、仓库查询、issue/PR 信息、CI 状态、内部系统等。
 Agent-Compose 只负责声明 agent 可以用哪些 capability set。
 
-这个 demo 用的是项目级 OctoBus server：
+这个示例用的是项目级 OctoBus server：
 
 ```yaml
 octobus_servers:
@@ -96,7 +95,7 @@ agent 能调用被授权的能力，但不直接拿到 OctoBus 凭证。
 一开始我想把示例目录里的 compose 直接指向仓库根目录，例如 `../../..`。这会被
 Agent-Compose 拒绝，因为本地 workspace path 必须停留在 project root 内。
 
-正确做法是：demo 目录用于展示和校验；实际使用时，把 `agent-compose.yml`
+正确做法是：示例目录用于展示和校验；实际使用时，把 `agent-compose.yml`
 放到要分析的项目根目录。
 
 ### 2. 顶层必须写 `workspaces`
@@ -147,7 +146,7 @@ capset_ids:
 
 ### 5. system prompt 要约束输出形态
 
-如果只写“帮我分析影响面”，agent 容易变成泛泛建议。这个 demo 的 system prompt
+如果只写“帮我分析影响面”，agent 容易变成泛泛建议。这个示例的 system prompt
 强制输出固定结构：
 
 - Change summary
@@ -177,19 +176,19 @@ agent-compose up
 实现前分析：
 
 ```bash
-agent-compose run blast-radius --prompt "We plan to add project-scoped OctoBus servers to agent-compose.yml. What could this affect?"
+agent-compose run blast-radius --prompt "我们计划给 agent-compose.yml 增加项目级 OctoBus servers。请分析这次变更可能影响哪里。"
 ```
 
 review 前分析当前 diff：
 
 ```bash
 git diff
-agent-compose run blast-radius --prompt "Review the current diff as a blast-radius analysis. Focus on tests, docs, config compatibility, and deployment risk."
+agent-compose run blast-radius --prompt "请基于当前 diff 做一次影响面分析，重点关注测试、文档、配置兼容性和部署风险。"
 ```
 
 ## 后续可以怎么扩展
 
-这个 demo 现在保持单 agent，后续可以接更多能力：
+这个示例现在保持单 agent，后续可以接更多能力：
 
 - OctoBus repo search：查询历史实现和相似变更。
 - OctoBus issue/PR：补充相关 issue、review 讨论和回归记录。
@@ -197,5 +196,5 @@ agent-compose run blast-radius --prompt "Review the current diff as a blast-radi
 - scheduler：每天生成项目风险雷达，但仍然复用同一个 agent。
 
 我的结论是：Agent-Compose 很适合声明和运行 agent，OctoBus 很适合把外部能力收敛成
-受控 capability。两者组合起来，最好的第一个 demo 不一定是复杂工作流，而是一个
+受控 capability。两者组合起来，最好的第一个示例不一定是复杂工作流，而是一个
 边界清楚、输出稳定、能马上嵌入研发流程的小 agent。

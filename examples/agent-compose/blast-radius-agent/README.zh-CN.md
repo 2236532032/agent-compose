@@ -112,7 +112,7 @@ URL 必须是绝对 `http` 或 `https` origin，例如 `https://octobus.example`
 实现前使用：
 
 ```bash
-agent-compose run blast-radius --prompt "We plan to add project-scoped OctoBus servers to agent-compose.yml. What could this affect?"
+agent-compose run blast-radius --prompt "我们计划给 agent-compose.yml 增加项目级 OctoBus servers。请分析这次变更可能影响哪里。"
 ```
 
 review 前使用：
@@ -120,7 +120,7 @@ review 前使用：
 ```bash
 git diff --stat
 git diff
-agent-compose run blast-radius --prompt "Review the current diff as a blast-radius analysis. Focus on tests, docs, config compatibility, and deployment risk."
+agent-compose run blast-radius --prompt "请基于当前 diff 做一次影响面分析，重点关注测试、文档、配置兼容性和部署风险。"
 ```
 
 清理 project 和正在运行的 project sandboxes：
