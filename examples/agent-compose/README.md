@@ -8,6 +8,7 @@ simplest to most complete.
 | Example | What it shows | Needs provider auth |
 | --- | --- | --- |
 | [docker-minimal](docker-minimal/) | Smallest Docker-backed project: one agent, no scheduler. | No, for `config`/`up`/`ls` |
+| [blast-radius-agent](blast-radius-agent/) | A practical impact-analysis agent with a local workspace and project-scoped OctoBus capability declaration. | No, for `config`/`up`/`ls` |
 | [docker-scheduler-cron](docker-scheduler-cron/) | Managed cron scheduler control plane. | No, for `config`/`up`/`ls`/`down` |
 | [docker-scheduler-script-url](docker-scheduler-script-url/) | A scheduler script loaded from a relative `file` source, with an HTTP source alternative. | No, for `config`/`up`/`ls`/`down` |
 | [docker-scheduler-timeout](docker-scheduler-timeout/) | End-to-end scheduled run that fires, executes the agent, and persists logs. | Yes, for the scheduled run |
